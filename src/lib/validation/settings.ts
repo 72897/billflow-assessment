@@ -25,14 +25,14 @@ export const settingsSchema = z.object({
   currency: z.enum(CURRENCY_CODES as unknown as [string, ...string[]]).default(DEFAULT_CURRENCY),
   invoicePrefix: invoicePrefixField,
   nextInvoiceNumber: z.coerce
-    .number({ invalid_type_error: 'Next invoice number must be a number' })
+    .number({ error: 'Next invoice number must be a number' })
     .int({ message: 'Next invoice number must be a whole number' })
     .min(1, { message: 'Next invoice number must be 1 or higher' })
     .max(999_999, { message: 'Next invoice number is too large' }),
   defaultTaxRate: decimalField({ label: 'Default tax rate', scale: 2, min: 0, max: 10_000, blankAs: 0 }).default(0),
   defaultNotes: optionalText('Default notes', 2000),
   paymentTermsDays: z.coerce
-    .number({ invalid_type_error: 'Payment terms must be a number' })
+    .number({ error: 'Payment terms must be a number' })
     .int({ message: 'Payment terms must be a whole number of days' })
     .min(0, { message: 'Payment terms cannot be negative' })
     .max(365, { message: 'Payment terms cannot exceed 365 days' })

@@ -45,27 +45,34 @@ const baseInvoiceShape = {
   notes: optionalText('Notes', 2000),
 }
 
+interface RefinedInvoice {
+  issueDate: string
+  dueDate: string
+  discountType: 'percentage' | 'fixed' | null
+  discountValue: number
+}
+
 /** Cross-field rules shared by create and update. */
-function refineInvoice<T extends z.ZodTypeAny>(schema: T) {
+function refineInvoice<T extends z.ZodType<RefinedInvoice>>(schema: T) {
   return schema
-    .superRefine((value: z.infer<typeof schema>, ctx) => {
+    .superRefine((value: RefinedInvoice, ctx) => {
       if (value.dueDate < value.issueDate) {
         ctx.addIssue({
-          code: z.ZodIssueCode.custom,
+          code: 'custom',
           path: ['dueDate'],
           message: 'Due date cannot be before the issue date',
         })
       }
       if (value.discountType === 'percentage' && value.discountValue > 10_000) {
         ctx.addIssue({
-          code: z.ZodIssueCode.custom,
+          code: 'custom',
           path: ['discountValue'],
           message: 'A percentage discount cannot exceed 100%',
         })
       }
       if (value.discountType === null && value.discountValue > 0) {
         ctx.addIssue({
-          code: z.ZodIssueCode.custom,
+          code: 'custom',
           path: ['discountType'],
           message: 'Choose a discount type',
         })

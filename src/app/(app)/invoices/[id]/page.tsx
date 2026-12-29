@@ -190,7 +190,7 @@ function SummaryRow({ label, value, tone }: { label: string; value: string; tone
   return (
     <div className="flex items-baseline justify-between gap-4">
       <dt className="shrink-0 text-muted-foreground">{label}</dt>
-      <dd className={cn('min-w-0 break-words text-right font-medium', tone === 'danger' && 'text-danger')}>{value}</dd>
+      <dd className={cn('min-w-0 wrap-break-word text-right font-medium', tone === 'danger' && 'text-danger')}>{value}</dd>
     </div>
   )
 }

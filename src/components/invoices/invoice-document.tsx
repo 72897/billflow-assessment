@@ -102,7 +102,7 @@ function InvoiceDocument({ invoice, variant = 'card', className }: InvoiceDocume
           <DetailLines lines={[client.address, client.email, client.phone]} />
         </div>
 
-        <dl className="grid gap-2 text-[13px] sm:min-w-[13rem]">
+        <dl className="grid gap-2 text-[13px] sm:min-w-52">
           <DocumentRow label="Issue date" value={formatDate(invoice.issueDate)} />
           <DocumentRow label="Due date" value={formatDate(invoice.dueDate)} />
           {paid ? (
@@ -169,7 +169,7 @@ function InvoiceDocument({ invoice, variant = 'card', className }: InvoiceDocume
       )}
 
       <div className="mt-5 flex justify-end">
-        <dl className="grid w-full gap-2 text-[13px] sm:max-w-[19rem]">
+        <dl className="grid w-full gap-2 text-[13px] sm:max-w-76">
           <DocumentRow label="Subtotal" value={formatAmount(invoice.subtotal, currency)} />
           {invoice.discountAmount > 0 ? (
             <DocumentRow

@@ -86,7 +86,7 @@ function StatCards({ stats }: { stats: DashboardStats }) {
         <StatLabel
           label="Outstanding"
           icon={<Clock className="size-4" aria-hidden />}
-          tone="bg-primary/[0.08] text-primary"
+          tone="bg-primary/8 text-primary"
         />
         <p className="tabular mt-3 text-2xl font-semibold tracking-[-0.02em]">
           {formatMoney(stats.outstanding, stats.currency)}

@@ -59,7 +59,7 @@ function InvoicePreview() {
     <div className="rounded-xl border border-border bg-card p-5 shadow-[0_18px_44px_-28px_rgba(15,23,42,0.35)] sm:p-6">
       <div className="flex items-start justify-between gap-4">
         <div>
-          <div className="flex size-9 items-center justify-center rounded-md bg-primary/[0.08] text-[13px] font-semibold text-primary">
+          <div className="flex size-9 items-center justify-center rounded-md bg-primary/8 text-[13px] font-semibold text-primary">
             AD
           </div>
           <p className="mt-2.5 text-sm font-semibold">Aria Design Studio</p>
@@ -134,7 +134,7 @@ export default async function LandingPage() {
 
   return (
     <div className="min-h-dvh bg-background">
-      <header className="sticky top-0 z-40 border-b border-border bg-background/85 backdrop-blur">
+      <header className="sticky top-0 z-40 border-b border-border bg-background/85 backdrop-blur-sm">
         <div className="mx-auto flex h-16 w-full max-w-[1180px] items-center justify-between px-4 sm:px-6">
           <Logo href="/" />
           <nav className="flex items-center gap-2" aria-label="Account">
@@ -230,7 +230,7 @@ export default async function LandingPage() {
             <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
               {HIGHLIGHTS.map((item) => (
                 <div key={item.title} className="rounded-lg border border-border bg-background p-5">
-                  <div className="flex size-9 items-center justify-center rounded-md bg-primary/[0.08] text-primary">
+                  <div className="flex size-9 items-center justify-center rounded-md bg-primary/8 text-primary">
                     <item.icon className="size-[18px]" aria-hidden />
                   </div>
                   <h3 className="mt-3.5 text-sm font-semibold">{item.title}</h3>

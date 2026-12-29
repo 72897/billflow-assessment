@@ -1,14 +1,11 @@
 import type { NextConfig } from 'next'
 
 const nextConfig: NextConfig = {
+  agentRules: false,
   reactStrictMode: true,
   // These packages must stay outside the bundler: they rely on Node built-ins
   // (fs / WASM loading) that webpack cannot statically analyse.
   serverExternalPackages: ['@electric-sql/pglite', 'pg', '@react-pdf/renderer', 'nodemailer'],
-  eslint: {
-    // Lint is run explicitly via `npm run lint`; a lint warning should not fail a build.
-    ignoreDuringBuilds: true,
-  },
   experimental: {
     // Server Actions receive base64 logo payloads (up to ~2 MB) from Settings.
     serverActions: { bodySizeLimit: '5mb' },

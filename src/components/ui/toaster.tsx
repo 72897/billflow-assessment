@@ -37,7 +37,7 @@ function Toaster() {
           closeButton: 'border-border bg-card text-muted-foreground',
         },
       }}
-      className="sm:!bottom-auto"
+      className="sm:bottom-auto!"
     />
   )
 }

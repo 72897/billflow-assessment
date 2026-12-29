@@ -52,7 +52,7 @@ export default async function DashboardPage() {
       {brandNew ? (
         <div className="grid gap-4 sm:grid-cols-2">
           <Card className="p-5">
-            <span className="flex size-9 items-center justify-center rounded-md bg-primary/[0.08] text-primary">
+            <span className="flex size-9 items-center justify-center rounded-md bg-primary/8 text-primary">
               <Users className="size-[18px]" aria-hidden />
             </span>
             <h2 className="mt-3.5 text-sm font-semibold">1 · Add your first client</h2>
@@ -68,7 +68,7 @@ export default async function DashboardPage() {
           </Card>
 
           <Card className="p-5">
-            <span className="flex size-9 items-center justify-center rounded-md bg-primary/[0.08] text-primary">
+            <span className="flex size-9 items-center justify-center rounded-md bg-primary/8 text-primary">
               <FileText className="size-[18px]" aria-hidden />
             </span>
             <h2 className="mt-3.5 text-sm font-semibold">2 · Bill them</h2>

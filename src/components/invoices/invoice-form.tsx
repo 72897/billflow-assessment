@@ -4,7 +4,7 @@ import { zodResolver } from '@hookform/resolvers/zod'
 import { Save, Send, UserPlus } from 'lucide-react'
 import { useRouter } from 'next/navigation'
 import { useMemo, useState } from 'react'
-import { Controller, FormProvider, useForm, useWatch } from 'react-hook-form'
+import { Controller, FormProvider, useForm, useWatch, type Resolver } from 'react-hook-form'
 import { toast } from 'sonner'
 import { NewClientDialog } from '@/components/clients/new-client-dialog'
 import { Button } from '@/components/ui/button'
@@ -64,7 +64,8 @@ function InvoiceForm({ clients, defaultValues, invoice }: InvoiceFormProps) {
   const editing = Boolean(invoice)
 
   const form = useForm<InvoiceFormValues>({
-    resolver: zodResolver(createInvoiceSchema, undefined, { raw: true }),
+    // `raw` hands back what was typed, so the form keeps its own value type
+    resolver: zodResolver(createInvoiceSchema, undefined, { raw: true }) as unknown as Resolver<InvoiceFormValues>,
     defaultValues,
   })
 

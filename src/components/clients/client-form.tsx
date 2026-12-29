@@ -14,7 +14,8 @@ import { api, applyFieldErrors } from '@/lib/api/client'
 import { clientSchema } from '@/lib/validation/client'
 import type { Client } from '@/types'
 
-type ClientFormValues = z.infer<typeof clientSchema>
+type ClientFormInput = z.input<typeof clientSchema>
+type ClientFormValues = z.output<typeof clientSchema>
 
 const FIELDS = ['name', 'company', 'email', 'phone', 'address', 'notes'] as const
 
@@ -40,7 +41,7 @@ function ClientForm({ client, returnTo, danger }: ClientFormProps) {
   const [formError, setFormError] = useState<string | null>(null)
   const editing = Boolean(client)
 
-  const form = useForm<ClientFormValues>({
+  const form = useForm<ClientFormInput, unknown, ClientFormValues>({
     resolver: zodResolver(clientSchema),
     defaultValues: {
       name: client?.name ?? '',

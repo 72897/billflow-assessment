@@ -203,7 +203,7 @@ function InvoiceTimeline({ events, currency, className }: InvoiceTimelineProps) 
 
             <div className="min-w-0 flex-1 pt-1">
               <p className="text-[13px] font-medium leading-snug">{title}</p>
-              {detail ? <p className="mt-0.5 break-words text-2xs text-muted-foreground">{detail}</p> : null}
+              {detail ? <p className="mt-0.5 wrap-break-word text-2xs text-muted-foreground">{detail}</p> : null}
               <p className="tabular mt-0.5 text-2xs text-muted-foreground/80">{formatDateTime(event.createdAt)}</p>
             </div>
           </li>

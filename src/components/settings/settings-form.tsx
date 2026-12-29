@@ -3,7 +3,7 @@
 import { zodResolver } from '@hookform/resolvers/zod'
 import { useRouter } from 'next/navigation'
 import { useState } from 'react'
-import { useForm, useWatch, Controller } from 'react-hook-form'
+import { useForm, useWatch, Controller, type Resolver } from 'react-hook-form'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardFooter } from '@/components/ui/card'
 import { FormError } from '@/components/ui/error-state'
@@ -84,7 +84,8 @@ function SettingsForm({ settings, nextInvoiceNumber }: SettingsFormProps) {
   const [savedNumber, setSavedNumber] = useState(nextInvoiceNumber)
 
   const form = useForm<SettingsFormValues>({
-    resolver: zodResolver(settingsSchema, undefined, { raw: true }),
+    // `raw` hands back what was typed, so the form keeps its own value type
+    resolver: zodResolver(settingsSchema, undefined, { raw: true }) as unknown as Resolver<SettingsFormValues>,
     defaultValues: toFormValues(settings),
   })
 

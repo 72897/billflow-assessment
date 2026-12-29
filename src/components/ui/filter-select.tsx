@@ -68,7 +68,7 @@ function FilterSelect({ param, options, neutralValue, label, compact, className 
         <span className={cn('shrink-0 text-muted-foreground', compact && 'hidden lg:inline')}>{label}:</span>
         <SelectValue />
       </SelectTrigger>
-      <SelectContent className="min-w-[11rem]">
+      <SelectContent className="min-w-44">
         {options.map((option) => (
           <SelectItem key={option.value} value={option.value}>
             {option.label}

@@ -20,7 +20,7 @@ function MobileTopBar({ user, businessName }: { user: SessionUser; businessName:
   return (
     <header
       data-app-nav
-      className="sticky top-0 z-30 flex h-14 items-center justify-between gap-3 border-b border-border bg-card/95 px-4 backdrop-blur lg:hidden"
+      className="sticky top-0 z-30 flex h-14 items-center justify-between gap-3 border-b border-border bg-card/95 px-4 backdrop-blur-sm lg:hidden"
     >
       <Logo href="/dashboard" size="sm" />
       <div className="flex items-center gap-1.5">
@@ -50,7 +50,7 @@ function MobileTabBar() {
     <nav
       data-app-nav
       aria-label="Main"
-      className="fixed inset-x-0 bottom-0 z-30 border-t border-border bg-card/95 pb-[env(safe-area-inset-bottom)] backdrop-blur lg:hidden"
+      className="fixed inset-x-0 bottom-0 z-30 border-t border-border bg-card/95 pb-[env(safe-area-inset-bottom)] backdrop-blur-sm lg:hidden"
     >
       <div className="flex items-stretch justify-around">
         {NAV_ITEMS.map((item) => {

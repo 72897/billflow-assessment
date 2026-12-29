@@ -71,7 +71,7 @@ function UserMenu({ user, businessName, align = 'end', side = 'bottom', compact 
         )}
       </DropdownMenuTrigger>
 
-      <DropdownMenuContent align={align} side={side} className="w-[15rem]">
+      <DropdownMenuContent align={align} side={side} className="w-60">
         <div className="flex items-center gap-2.5 px-2.5 py-2">
           <Avatar name={user.fullName || user.email} tone="primary" size="md" />
           <div className="min-w-0">

@@ -109,11 +109,11 @@ export default async function ClientDetailPage({ params }: { params: Promise<{ i
                     <div key={contact.value} className="flex items-start gap-2.5 text-[13px]">
                       <span className="mt-0.5 shrink-0 text-muted-foreground">{contact.icon}</span>
                       {contact.href ? (
-                        <a href={contact.href} className="min-w-0 break-words transition-colors hover:text-primary">
+                        <a href={contact.href} className="min-w-0 wrap-break-word transition-colors hover:text-primary">
                           {contact.value}
                         </a>
                       ) : (
-                        <span className="min-w-0 whitespace-pre-line break-words">{contact.value}</span>
+                        <span className="min-w-0 whitespace-pre-line wrap-break-word">{contact.value}</span>
                       )}
                     </div>
                   ))}

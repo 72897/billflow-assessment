@@ -142,7 +142,7 @@ function IncomeChart({ income: initial, currency }: IncomeChartProps) {
           </p>
         </div>
         <Select value={range} onValueChange={changeRange} disabled={loading}>
-          <SelectTrigger className="h-8 w-[9.5rem] text-[13px]" aria-label="Income date range">
+          <SelectTrigger className="h-8 w-38 text-[13px]" aria-label="Income date range">
             <SelectValue />
           </SelectTrigger>
           <SelectContent>

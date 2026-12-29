@@ -22,7 +22,8 @@ import { api, applyFieldErrors } from '@/lib/api/client'
 import { clientSchema } from '@/lib/validation/client'
 import type { Client } from '@/types'
 
-type ClientDialogValues = z.infer<typeof clientSchema>
+type ClientDialogInput = z.input<typeof clientSchema>
+type ClientDialogValues = z.output<typeof clientSchema>
 
 /** Only the inputs this dialog shows - internal notes stay on the full screen. */
 const FIELDS = ['name', 'company', 'email', 'phone', 'address'] as const
@@ -52,7 +53,7 @@ function NewClientDialog({ open, onOpenChange, defaultName = '', onCreated }: Ne
   const router = useRouter()
   const [formError, setFormError] = useState<string | null>(null)
 
-  const form = useForm<ClientDialogValues>({ resolver: zodResolver(clientSchema), defaultValues: BLANK })
+  const form = useForm<ClientDialogInput, unknown, ClientDialogValues>({ resolver: zodResolver(clientSchema), defaultValues: BLANK })
   const submitting = form.formState.isSubmitting
 
   // Cleared on the way in rather than on the way out: a dialog that is closing is

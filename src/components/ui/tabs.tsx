@@ -37,7 +37,7 @@ const TabsContent = forwardRef<
   React.ElementRef<typeof TabsPrimitive.Content>,
   React.ComponentPropsWithoutRef<typeof TabsPrimitive.Content>
 >(({ className, ...props }, ref) => (
-  <TabsPrimitive.Content ref={ref} className={cn('mt-4 outline-none', className)} {...props} />
+  <TabsPrimitive.Content ref={ref} className={cn('mt-4 outline-hidden', className)} {...props} />
 ))
 TabsContent.displayName = 'TabsContent'
 

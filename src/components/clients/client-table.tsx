@@ -51,9 +51,9 @@ function ClientTable({ clients, currency, className }: ClientTableProps) {
                     <Link href={`/clients/${client.id}`} className="flex min-w-0 items-center gap-3">
                       <Avatar name={client.name} size="sm" />
                       <span className="min-w-0">
-                        <span className="block max-w-[15rem] truncate text-[13px] font-medium">{client.name}</span>
+                        <span className="block max-w-60 truncate text-[13px] font-medium">{client.name}</span>
                         {client.company ? (
-                          <span className="block max-w-[15rem] truncate text-2xs text-muted-foreground">
+                          <span className="block max-w-60 truncate text-2xs text-muted-foreground">
                             {client.company}
                           </span>
                         ) : null}
@@ -65,7 +65,7 @@ function ClientTable({ clients, currency, className }: ClientTableProps) {
                     {client.email ? (
                       <a
                         href={`mailto:${client.email}`}
-                        className="block max-w-[15rem] truncate transition-colors hover:text-primary"
+                        className="block max-w-60 truncate transition-colors hover:text-primary"
                       >
                         {client.email}
                       </a>

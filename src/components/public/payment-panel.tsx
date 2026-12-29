@@ -217,7 +217,7 @@ function PaymentPanel({
 function ReceiptRow({ label, value, strong }: { label: string; value: string; strong?: boolean }) {
   return (
     <div className="flex items-baseline justify-between gap-4 sm:justify-start sm:gap-2">
-      <dt className="text-muted-foreground sm:min-w-[5.5rem]">{label}</dt>
+      <dt className="text-muted-foreground sm:min-w-22">{label}</dt>
       <dd className={cn('tabular text-right font-medium sm:text-left', strong && 'font-semibold')}>{value}</dd>
     </div>
   )

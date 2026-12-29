@@ -31,7 +31,7 @@ function SkeletonTable({ rows = 6, columns = 5 }: { rows?: number; columns?: num
             {Array.from({ length: columns }).map((_, columnIndex) => (
               <Skeleton
                 key={columnIndex}
-                className={cn('h-3.5 flex-1 rounded', columnIndex === 0 && 'max-w-[9rem]')}
+                className={cn('h-3.5 flex-1 rounded', columnIndex === 0 && 'max-w-36')}
                 style={{ opacity: 1 - rowIndex * 0.08 }}
               />
             ))}
