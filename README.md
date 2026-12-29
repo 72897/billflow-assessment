@@ -4,7 +4,7 @@
 invoice, send it as a link, and get paid, all without the client needing an
 account.
 
-Built by **Kunal Singh** with Next.js 15 App Router, React 19, TypeScript
+Built by **Kunal Singh** with Next.js 16 App Router, React 19, TypeScript
 (strict), Tailwind and PostgreSQL, with real SQL migration files.
 
 ---
